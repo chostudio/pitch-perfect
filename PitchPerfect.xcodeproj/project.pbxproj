@@ -1,0 +1,618 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0CCB157B9D51B96C8E74EFD1 /* TargetGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96908BABA6EBD580C5A3C6A8 /* TargetGenerator.swift */; };
+		13BDE7280218BFE5E80D2D1D /* AlgorithmicGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCF4BB9649D7C8F2C1352F73 /* AlgorithmicGenerator.swift */; };
+		1A96F357C5D2AD3C3C4651D2 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF9232EAB0ED5F33F04CD2E5 /* AudioSessionManager.swift */; };
+		1D5788117A61FCCB76302563 /* AlgorithmicGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB1507FD1B8BCDE87C903127 /* AlgorithmicGeneratorTests.swift */; };
+		24797EEF592A5B440A7C306E /* PitchPerfectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28B8F43BD6A575E66F2CF90 /* PitchPerfectApp.swift */; };
+		26539D40D912C8F3A50EF645 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 078E63D23E307D0B47D2B6C6 /* Note.swift */; };
+		28134E16DFA4CB0EDCD30A55 /* LivePitchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C564D5AEEA9FA4EE764667C /* LivePitchView.swift */; };
+		2AC041810F6D0BAAD62AA3C6 /* YINPitchDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1058D003849302A7F3DBB903 /* YINPitchDetector.swift */; };
+		2CC62F09EBE317BFCE2E2929 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D608D08A621DC9304C439F99 /* AudioEngine.swift */; };
+		35FBE66E3FF4D70C59A1DF48 /* PitchMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818DE238793B4B6933E91302 /* PitchMonitor.swift */; };
+		5166A9E23B8726224CF2F6D4 /* RangeFinderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678D6AF4576A3B111B1A06AA /* RangeFinderView.swift */; };
+		59FCBC92F413DD1F0A946E7A /* InfiniteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81411148068CA90F77A61CD5 /* InfiniteView.swift */; };
+		6E23CB1E259751C5D7048150 /* PitchDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBEA7A7BF7F0B532EE6D919 /* PitchDetector.swift */; };
+		869192B7F050238BE0F871FD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9785FED48AEC956BF3D7AB /* HomeView.swift */; };
+		8B23D05D38D5E0E58333B12B /* FeatureCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9892CA40DC9B21A18BEFD8 /* FeatureCard.swift */; };
+		8E8EDF006EAE899D3ED40094 /* NoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 691E7BE07D35AA0F39DFD5A0 /* NoteTests.swift */; };
+		A248A6BDBD6E9F95F4FAF47F /* InfiniteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1844B64EC2CB49EC01B519F /* InfiniteSession.swift */; };
+		B2A27A561C059B90D3EF9418 /* Scale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A341D46BAA3802D9EED3E12 /* Scale.swift */; };
+		B4E7B254CA02BC05F16D1731 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527E890728802D65882EC9FB /* AppState.swift */; };
+		B6189B7C674328FC232F60DD /* ToneSynth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 726795E8CF2CF44A3CB44506 /* ToneSynth.swift */; };
+		B793EEA5EE68DAA1179AD34F /* HitJudge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D3E69D03E1B60B937E1131 /* HitJudge.swift */; };
+		BA8D335EB84BFDDE408698B2 /* YINDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9309913496E051FB43671A /* YINDetectorTests.swift */; };
+		BB22AE3C423139E857042F7F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 689AA5244C1FF52C8856E35E /* Assets.xcassets */; };
+		D2860B660F86985F0DB7ED0E /* PhraseValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6CC412241AE145E67751093 /* PhraseValidator.swift */; };
+		D41816A9AAAF6D65B49D6D9C /* MLPitchDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42CFF45E8BADD74FC926D426 /* MLPitchDetector.swift */; };
+		DB617429050099B719377631 /* PitchSmoother.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41A8B49FBC85F8D0ABF6326F /* PitchSmoother.swift */; };
+		E2FB987A4F23AF07BB0D0C3B /* FoundationModelGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40EBEAEB8C762177CA292CDE /* FoundationModelGenerator.swift */; };
+		E99DCB8B12E168479D5DCCDC /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B554269657CB9DD7F1F72C99 /* Models.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		87A98D8B55D4702597EFA2A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B44550D26863E6ECE198E8B7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B797C1BA910F6A41ACD6FB7A;
+			remoteInfo = PitchPerfect;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		078E63D23E307D0B47D2B6C6 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
+		1058D003849302A7F3DBB903 /* YINPitchDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YINPitchDetector.swift; sourceTree = "<group>"; };
+		3C564D5AEEA9FA4EE764667C /* LivePitchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePitchView.swift; sourceTree = "<group>"; };
+		40EBEAEB8C762177CA292CDE /* FoundationModelGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundationModelGenerator.swift; sourceTree = "<group>"; };
+		41A8B49FBC85F8D0ABF6326F /* PitchSmoother.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchSmoother.swift; sourceTree = "<group>"; };
+		42CFF45E8BADD74FC926D426 /* MLPitchDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLPitchDetector.swift; sourceTree = "<group>"; };
+		527E890728802D65882EC9FB /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		5F9892CA40DC9B21A18BEFD8 /* FeatureCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeatureCard.swift; sourceTree = "<group>"; };
+		678D6AF4576A3B111B1A06AA /* RangeFinderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeFinderView.swift; sourceTree = "<group>"; };
+		689AA5244C1FF52C8856E35E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		691E7BE07D35AA0F39DFD5A0 /* NoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteTests.swift; sourceTree = "<group>"; };
+		726795E8CF2CF44A3CB44506 /* ToneSynth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneSynth.swift; sourceTree = "<group>"; };
+		81411148068CA90F77A61CD5 /* InfiniteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfiniteView.swift; sourceTree = "<group>"; };
+		818DE238793B4B6933E91302 /* PitchMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchMonitor.swift; sourceTree = "<group>"; };
+		8C4BB01D1F2D2CD1810B8BBE /* PitchPerfect.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PitchPerfect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C9309913496E051FB43671A /* YINDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YINDetectorTests.swift; sourceTree = "<group>"; };
+		96908BABA6EBD580C5A3C6A8 /* TargetGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetGenerator.swift; sourceTree = "<group>"; };
+		9714F2059ED4D33F4F4C42C0 /* PitchPerfectTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PitchPerfectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A341D46BAA3802D9EED3E12 /* Scale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scale.swift; sourceTree = "<group>"; };
+		A28B8F43BD6A575E66F2CF90 /* PitchPerfectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchPerfectApp.swift; sourceTree = "<group>"; };
+		A6CC412241AE145E67751093 /* PhraseValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseValidator.swift; sourceTree = "<group>"; };
+		AF9232EAB0ED5F33F04CD2E5 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
+		B1D3E69D03E1B60B937E1131 /* HitJudge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HitJudge.swift; sourceTree = "<group>"; };
+		B554269657CB9DD7F1F72C99 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		CB1507FD1B8BCDE87C903127 /* AlgorithmicGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlgorithmicGeneratorTests.swift; sourceTree = "<group>"; };
+		CCF4BB9649D7C8F2C1352F73 /* AlgorithmicGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlgorithmicGenerator.swift; sourceTree = "<group>"; };
+		D1844B64EC2CB49EC01B519F /* InfiniteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfiniteSession.swift; sourceTree = "<group>"; };
+		D608D08A621DC9304C439F99 /* AudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngine.swift; sourceTree = "<group>"; };
+		ED9785FED48AEC956BF3D7AB /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		EEBEA7A7BF7F0B532EE6D919 /* PitchDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchDetector.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		09B671117E629378E95F3B8F /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				6095D283EEB813BE56207A7D /* Home */,
+				BA504C542F8B65BD8459549D /* Infinite */,
+				5C72C23C929C91B914756353 /* LivePitch */,
+				D351E2CBCBD8A97DACE42796 /* RangeFinder */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		1FCEA69EAC07AB5DEAAE33EF /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				B1D3E69D03E1B60B937E1131 /* HitJudge.swift */,
+				D1844B64EC2CB49EC01B519F /* InfiniteSession.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		2614D18F171EBE73973F2748 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				527E890728802D65882EC9FB /* AppState.swift */,
+				A28B8F43BD6A575E66F2CF90 /* PitchPerfectApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		53960A3B345FBC116F13C4BC /* PitchPerfect */ = {
+			isa = PBXGroup;
+			children = (
+				2614D18F171EBE73973F2748 /* App */,
+				DDA254F3BE3640B805809AEF /* Audio */,
+				09B671117E629378E95F3B8F /* Features */,
+				1FCEA69EAC07AB5DEAAE33EF /* Game */,
+				A8F86C1768D5A295E21655B6 /* Generation */,
+				717CBF6E5A3D2F9C190BB42B /* Persistence */,
+				E17C64294891EC03190F11BD /* Pitch */,
+				8B591DD523C4060A5770ED05 /* Resources */,
+			);
+			path = PitchPerfect;
+			sourceTree = "<group>";
+		};
+		569B01BC8E16042083F48F38 /* PitchPerfectTests */ = {
+			isa = PBXGroup;
+			children = (
+				CB1507FD1B8BCDE87C903127 /* AlgorithmicGeneratorTests.swift */,
+				691E7BE07D35AA0F39DFD5A0 /* NoteTests.swift */,
+				8C9309913496E051FB43671A /* YINDetectorTests.swift */,
+			);
+			path = PitchPerfectTests;
+			sourceTree = "<group>";
+		};
+		5C72C23C929C91B914756353 /* LivePitch */ = {
+			isa = PBXGroup;
+			children = (
+				3C564D5AEEA9FA4EE764667C /* LivePitchView.swift */,
+			);
+			path = LivePitch;
+			sourceTree = "<group>";
+		};
+		6095D283EEB813BE56207A7D /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				5F9892CA40DC9B21A18BEFD8 /* FeatureCard.swift */,
+				ED9785FED48AEC956BF3D7AB /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		717CBF6E5A3D2F9C190BB42B /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				B554269657CB9DD7F1F72C99 /* Models.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		76C41FFB0725D19B253601BD = {
+			isa = PBXGroup;
+			children = (
+				53960A3B345FBC116F13C4BC /* PitchPerfect */,
+				569B01BC8E16042083F48F38 /* PitchPerfectTests */,
+				A8EBABCA3FBCA5F4AB9777D0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8B591DD523C4060A5770ED05 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				689AA5244C1FF52C8856E35E /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A8EBABCA3FBCA5F4AB9777D0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8C4BB01D1F2D2CD1810B8BBE /* PitchPerfect.app */,
+				9714F2059ED4D33F4F4C42C0 /* PitchPerfectTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A8F86C1768D5A295E21655B6 /* Generation */ = {
+			isa = PBXGroup;
+			children = (
+				CCF4BB9649D7C8F2C1352F73 /* AlgorithmicGenerator.swift */,
+				40EBEAEB8C762177CA292CDE /* FoundationModelGenerator.swift */,
+				A6CC412241AE145E67751093 /* PhraseValidator.swift */,
+				9A341D46BAA3802D9EED3E12 /* Scale.swift */,
+				96908BABA6EBD580C5A3C6A8 /* TargetGenerator.swift */,
+			);
+			path = Generation;
+			sourceTree = "<group>";
+		};
+		BA504C542F8B65BD8459549D /* Infinite */ = {
+			isa = PBXGroup;
+			children = (
+				81411148068CA90F77A61CD5 /* InfiniteView.swift */,
+			);
+			path = Infinite;
+			sourceTree = "<group>";
+		};
+		D351E2CBCBD8A97DACE42796 /* RangeFinder */ = {
+			isa = PBXGroup;
+			children = (
+				678D6AF4576A3B111B1A06AA /* RangeFinderView.swift */,
+			);
+			path = RangeFinder;
+			sourceTree = "<group>";
+		};
+		DDA254F3BE3640B805809AEF /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				D608D08A621DC9304C439F99 /* AudioEngine.swift */,
+				AF9232EAB0ED5F33F04CD2E5 /* AudioSessionManager.swift */,
+				726795E8CF2CF44A3CB44506 /* ToneSynth.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		E17C64294891EC03190F11BD /* Pitch */ = {
+			isa = PBXGroup;
+			children = (
+				42CFF45E8BADD74FC926D426 /* MLPitchDetector.swift */,
+				078E63D23E307D0B47D2B6C6 /* Note.swift */,
+				EEBEA7A7BF7F0B532EE6D919 /* PitchDetector.swift */,
+				818DE238793B4B6933E91302 /* PitchMonitor.swift */,
+				41A8B49FBC85F8D0ABF6326F /* PitchSmoother.swift */,
+				1058D003849302A7F3DBB903 /* YINPitchDetector.swift */,
+			);
+			path = Pitch;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		62FD0FDC12056C3B6ECE9CBA /* PitchPerfectTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C28E5BF833710510AD0B422 /* Build configuration list for PBXNativeTarget "PitchPerfectTests" */;
+			buildPhases = (
+				0C1C891775C0DAEA0D310AA6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				84F026D35B1A1B260F839E62 /* PBXTargetDependency */,
+			);
+			name = PitchPerfectTests;
+			packageProductDependencies = (
+			);
+			productName = PitchPerfectTests;
+			productReference = 9714F2059ED4D33F4F4C42C0 /* PitchPerfectTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B797C1BA910F6A41ACD6FB7A /* PitchPerfect */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4B8350F28CC06FC38E63507A /* Build configuration list for PBXNativeTarget "PitchPerfect" */;
+			buildPhases = (
+				AA7F867CEBD85792B7A89CCF /* Sources */,
+				4EA022650407008C9FE8C0F7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PitchPerfect;
+			packageProductDependencies = (
+			);
+			productName = PitchPerfect;
+			productReference = 8C4BB01D1F2D2CD1810B8BBE /* PitchPerfect.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B44550D26863E6ECE198E8B7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					62FD0FDC12056C3B6ECE9CBA = {
+						DevelopmentTeam = "";
+					};
+					B797C1BA910F6A41ACD6FB7A = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 64473771096148A870D1A596 /* Build configuration list for PBXProject "PitchPerfect" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 76C41FFB0725D19B253601BD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A8EBABCA3FBCA5F4AB9777D0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B797C1BA910F6A41ACD6FB7A /* PitchPerfect */,
+				62FD0FDC12056C3B6ECE9CBA /* PitchPerfectTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4EA022650407008C9FE8C0F7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB22AE3C423139E857042F7F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0C1C891775C0DAEA0D310AA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D5788117A61FCCB76302563 /* AlgorithmicGeneratorTests.swift in Sources */,
+				8E8EDF006EAE899D3ED40094 /* NoteTests.swift in Sources */,
+				BA8D335EB84BFDDE408698B2 /* YINDetectorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA7F867CEBD85792B7A89CCF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13BDE7280218BFE5E80D2D1D /* AlgorithmicGenerator.swift in Sources */,
+				B4E7B254CA02BC05F16D1731 /* AppState.swift in Sources */,
+				2CC62F09EBE317BFCE2E2929 /* AudioEngine.swift in Sources */,
+				1A96F357C5D2AD3C3C4651D2 /* AudioSessionManager.swift in Sources */,
+				8B23D05D38D5E0E58333B12B /* FeatureCard.swift in Sources */,
+				E2FB987A4F23AF07BB0D0C3B /* FoundationModelGenerator.swift in Sources */,
+				B793EEA5EE68DAA1179AD34F /* HitJudge.swift in Sources */,
+				869192B7F050238BE0F871FD /* HomeView.swift in Sources */,
+				A248A6BDBD6E9F95F4FAF47F /* InfiniteSession.swift in Sources */,
+				59FCBC92F413DD1F0A946E7A /* InfiniteView.swift in Sources */,
+				28134E16DFA4CB0EDCD30A55 /* LivePitchView.swift in Sources */,
+				D41816A9AAAF6D65B49D6D9C /* MLPitchDetector.swift in Sources */,
+				E99DCB8B12E168479D5DCCDC /* Models.swift in Sources */,
+				26539D40D912C8F3A50EF645 /* Note.swift in Sources */,
+				D2860B660F86985F0DB7ED0E /* PhraseValidator.swift in Sources */,
+				6E23CB1E259751C5D7048150 /* PitchDetector.swift in Sources */,
+				35FBE66E3FF4D70C59A1DF48 /* PitchMonitor.swift in Sources */,
+				24797EEF592A5B440A7C306E /* PitchPerfectApp.swift in Sources */,
+				DB617429050099B719377631 /* PitchSmoother.swift in Sources */,
+				5166A9E23B8726224CF2F6D4 /* RangeFinderView.swift in Sources */,
+				B2A27A561C059B90D3EF9418 /* Scale.swift in Sources */,
+				0CCB157B9D51B96C8E74EFD1 /* TargetGenerator.swift in Sources */,
+				B6189B7C674328FC232F60DD /* ToneSynth.swift in Sources */,
+				2AC041810F6D0BAAD62AA3C6 /* YINPitchDetector.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		84F026D35B1A1B260F839E62 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B797C1BA910F6A41ACD6FB7A /* PitchPerfect */;
+			targetProxy = 87A98D8B55D4702597EFA2A1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02699ABF5208C68FD9796C30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.pitchperfect.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PitchPerfect.app/PitchPerfect";
+			};
+			name = Release;
+		};
+		2614097416B3EA5F73753C18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		28D76553AD6D53EF7D4F28C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4CD96BD38A73F9B933940D56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PitchPerfect;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "PitchPerfect listens to you hum or sing so it can show your pitch live.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.pitchperfect;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		515C08C2696691016DE64C2C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.pitchperfect.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PitchPerfect.app/PitchPerfect";
+			};
+			name = Debug;
+		};
+		6B024E6A4957F0F9F8F63C50 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PitchPerfect;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "PitchPerfect listens to you hum or sing so it can show your pitch live.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.pitchperfect;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4B8350F28CC06FC38E63507A /* Build configuration list for PBXNativeTarget "PitchPerfect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6B024E6A4957F0F9F8F63C50 /* Debug */,
+				4CD96BD38A73F9B933940D56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5C28E5BF833710510AD0B422 /* Build configuration list for PBXNativeTarget "PitchPerfectTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				515C08C2696691016DE64C2C /* Debug */,
+				02699ABF5208C68FD9796C30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		64473771096148A870D1A596 /* Build configuration list for PBXProject "PitchPerfect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				28D76553AD6D53EF7D4F28C5 /* Debug */,
+				2614097416B3EA5F73753C18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B44550D26863E6ECE198E8B7 /* Project object */;
+}
