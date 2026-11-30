@@ -20,7 +20,7 @@ The home screen is a grid of large rounded-rectangle feature cards. Tapping one 
 
 | Card | What it does |
 |---|---|
-| **Live Pitch** (core) | Hum or sing and instantly see the note name ("A3"), a cents needle (flat / in tune / sharp), and a scrolling pitch trail over piano-roll lanes. Optional reference drone to sing against. Target is under 50 ms from voice to screen. |
+| **Live Pitch** (core) | Hum or sing and instantly see the note name ("A3"), a cents needle (flat / in tune / sharp), and a scrolling pitch trail over piano-roll lanes. Optional reference drone to sing against. The detector locks onto a new note about 40 ms after you change it (measured on a step tone), so screen updates feel instant. |
 | **Infinite** | An endless run of target notes and short phrases. Hold each note in tune to score; three misses ends the run. Difficulty (leap size, tempo, phrase length) adapts to how you're doing, and every target stays inside your vocal range. |
 | **Range Finder** | Slide from your lowest to your highest comfortable note. The saved range shapes Live Pitch lanes and Infinite targets. |
 
@@ -92,6 +92,8 @@ Measured on [vocadito](https://zenodo.org/records/5578807) (40 solo sung excerpt
 | **CREPE-tiny, Core ML** (default) | **89.6%** | 12.8% | 8.2 cents | 0.25 ms |
 | YIN, vDSP (fallback) | 86.3% | 10.4% | 8.5 cents | 0.03 ms |
 | First version (5-frame median, 3-frame hold) | 70.1% | 37.3% | 14.6 cents | |
+
+Reaction time, measured with a tone that jumps from A3 to E4: CREPE reports the new note **40 ms** after the jump and YIN after 54 ms. Audio I/O and screen refresh add roughly 30 ms on top.
 
 What this testing changed:
 - **The median smoother was removed.** It lagged behind vibrato and slides and cost about 20 points of accuracy. The octave-jump guard stays.
