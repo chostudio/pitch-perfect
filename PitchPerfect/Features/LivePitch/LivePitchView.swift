@@ -75,6 +75,7 @@ struct NoteReadout: View {
         VStack(spacing: 0) {
             Text(label)
                 .font(.system(size: 110, weight: .heavy, design: .rounded))
+                .foregroundStyle(estimate?.hz == nil ? Color.secondary.opacity(0.35) : Color.primary)
                 .contentTransition(.numericText())
                 .animation(.snappy(duration: 0.12), value: label)
             Text(estimate?.hz.map { String(format: "%.1f Hz", $0) } ?? " ")
@@ -86,7 +87,7 @@ struct NoteReadout: View {
     }
 
     private var label: String {
-        guard let midi = estimate?.midi else { return "–" }
+        guard let midi = estimate?.midi else { return "Sing" }
         let note = Int(midi.rounded())
         return solfege ? Note.solfege(midi: note) : Note.name(midi: note)
     }

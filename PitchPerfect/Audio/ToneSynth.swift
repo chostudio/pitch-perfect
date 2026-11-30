@@ -15,17 +15,21 @@ final class ToneSynth {
     }
 
     func attach(to engine: AVAudioEngine) {
-        let state = state
         let format = AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1)!
-        let node = AVAudioSourceNode(format: format) { _, _, frameCount, audioBufferList in
+        let node = AVAudioSourceNode(format: format, renderBlock: Self.renderBlock(for: state))
+        engine.attach(node)
+        engine.connect(node, to: engine.mainMixerNode, format: format)
+        self.node = node
+    }
+
+    /// Runs on the real-time audio thread, so it is built outside the main actor.
+    nonisolated private static func renderBlock(for state: VoiceState) -> AVAudioSourceNodeRenderBlock {
+        { _, _, frameCount, audioBufferList in
             let buffers = UnsafeMutableAudioBufferListPointer(audioBufferList)
             guard let data = buffers.first?.mData?.assumingMemoryBound(to: Float.self) else { return noErr }
             state.render(into: data, frames: Int(frameCount), sampleRate: 48_000)
             return noErr
         }
-        engine.attach(node)
-        engine.connect(node, to: engine.mainMixerNode, format: format)
-        self.node = node
     }
 
     /// Plays one note for `duration` seconds.
