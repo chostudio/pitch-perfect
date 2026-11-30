@@ -47,10 +47,11 @@ final class PitchMonitor {
         detectorName = ml == nil ? "YIN" : "CREPE (Core ML)"
         let ring = audio.ring
         let sampleRate = audio.sampleRate
-        let windowSize = Int(sampleRate * 0.046) // about 2200 samples at 48 kHz: two periods of 65 Hz
+        let windowSize = Int(sampleRate * detector.windowSeconds)
+        let minimumConfidence = detector.minimumConfidence
 
         loop = Task.detached(priority: .userInitiated) { [weak self] in
-            var smoother = PitchSmoother()
+            var smoother = PitchSmoother(minimumConfidence: minimumConfidence)
             var lastWritten: UInt64 = 0
             let start = Date()
             while !Task.isCancelled {

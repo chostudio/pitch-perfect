@@ -50,6 +50,7 @@ final class GameLogicTests: XCTestCase {
 
     func testSmootherDropsLowConfidenceAfterHold() {
         var smoother = PitchSmoother()
+        smoother.holdFrames = 3
         _ = smoother.smooth(reading(60, at: 0))
         XCTAssertNotNil(smoother.smooth(reading(nil, at: 0.016)).hz) // brief dropout keeps the pitch
         for i in 2..<6 { _ = smoother.smooth(reading(nil, at: Double(i) * 0.016)) }

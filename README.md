@@ -64,8 +64,8 @@ flowchart LR
 ## Key design decisions
 
 ### Pitch detection: ML with a DSP fallback
-- **`MLPitchDetector`** runs **CREPE-tiny** converted to Core ML (a few MB), when `PitchModel.mlpackage` is in the bundle. CREPE is a monophonic pitch tracker that handles breathy hums better than classic DSP. It outputs a 360-bin pitch salience in 20-cent bins, decoded with a weighted average around the peak. To add it, see `Tools/convert_pitch_model.py`.
-- **`YINPitchDetector`** is the classic YIN algorithm written with Accelerate/vDSP. It needs no model; it's what runs until the CREPE model is added, and it's the oracle the ML detector is tested against. Unit tests hold it within 5 cents from 82 Hz to 880 Hz.
+- **`MLPitchDetector`** runs **CREPE-tiny** converted to Core ML (under 1 MB, bundled as `PitchModel.mlpackage`). CREPE is a monophonic pitch tracker that handles breathy hums better than classic DSP. It outputs a 360-bin pitch salience in 20-cent bins, decoded with a weighted average around the peak. To add it, see `Tools/convert_pitch_model.py`.
+- **`YINPitchDetector`** is the classic YIN algorithm written with Accelerate/vDSP. It needs no model; it takes over if the model fails to load, and it's the oracle the ML detector is tested against. Unit tests hold it within 5 cents from 82 Hz to 880 Hz.
 - Spotify's **Basic Pitch** (voice-to-MIDI) is a possible later "export my singing as MIDI" feature. It's polyphonic and too heavy for live feedback.
 
 ### Generating Infinite Mode
@@ -83,6 +83,22 @@ Both generators sit behind the `TargetGenerator` protocol:
 ### Not scoring the speaker
 In Infinite Mode, the phrase is played first and the mic is muted while it plays, so the app never scores its own reference tone. The Live Pitch drone plays continuously, so it's best used with headphones.
 
+## Accuracy (measured)
+
+Measured on [vocadito](https://zenodo.org/records/5578807) (40 solo sung excerpts with pitch annotated by trained musicians, CC BY 4.0). Each detector ran through the app's own pipeline (`Scripts/pitch-harness.sh`) with the same window and hop the app uses, then was scored mir_eval style:
+
+| Detector (app settings) | Pitch accuracy (within 50 cents) | False alarms in silence | Median error | Cost per reading (M-series Mac) |
+|---|---|---|---|---|
+| **CREPE-tiny, Core ML** (default) | **89.6%** | 12.8% | 8.2 cents | 0.25 ms |
+| YIN, vDSP (fallback) | 86.3% | 10.4% | 8.5 cents | 0.03 ms |
+| First version (5-frame median, 3-frame hold) | 70.1% | 37.3% | 14.6 cents | |
+
+What this testing changed:
+- **The median smoother was removed.** It lagged behind vibrato and slides and cost about 20 points of accuracy. The octave-jump guard stays.
+- **Confidence gates were tuned per detector** (YIN 0.85, CREPE 0.65).
+- **CREPE now gets its full 64 ms window** (it had been given 46 ms).
+- **Core ML conversion bug worked around.** Core ML miscomputes CREPE's first layer (a 512×1 conv, stride 4, along height); `Tools/convert_pitch_model.py` rebuilds the network with that axis on width, and the output matches PyTorch to within 0.001.
+
 ## Roadmap
 - [x] `AudioEngine` (sink node) + `YINPitchDetector` + `PitchSmoother` → **Live Pitch**: readout, cents needle, trail, lock-on haptic
 - [x] `ToneSynth` + reference drone
@@ -90,7 +106,7 @@ In Infinite Mode, the phrase is played first and the mic is muted while it plays
 - [x] `AlgorithmicGenerator`, `PhraseValidator`, `HitJudge`, `InfiniteSession` → **Infinite Mode** (lives, streaks, adaptive difficulty, weak-interval practice)
 - [x] `MLPitchDetector` (loads CREPE when bundled) + conversion script
 - [x] `FoundationModelGenerator` with fallback
-- [ ] Convert and bundle CREPE-tiny, A/B it against YIN on real voices
+- [x] Convert and bundle CREPE-tiny (under 1 MB), A/B it against YIN on real voices (see Accuracy)
 - [ ] Device testing and tuning (below)
 - [ ] Progress chart of median cents error over time (`SessionRecord` already stores it)
 

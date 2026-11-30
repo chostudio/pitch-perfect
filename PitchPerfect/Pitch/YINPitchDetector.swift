@@ -10,6 +10,9 @@ struct YINPitchDetector: PitchDetector {
     var maxHz: Double = 1100
     /// Frames quieter than this RMS are treated as silence.
     var silenceRMS: Float = 0.004
+    /// Two periods of the lowest pitch (65 Hz).
+    var windowSeconds: Double { 0.046 }
+    var minimumConfidence: Double { 0.85 }
 
     func detect(_ frame: AudioFrame, time: TimeInterval) -> PitchEstimate {
         let x = frame.samples
