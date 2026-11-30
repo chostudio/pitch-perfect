@@ -4,7 +4,7 @@
 
 Built for the Swift Student Challenge 2027. Fully **on-device and offline**.
 
-> Status: **architecture scaffold.** The types and protocols are in place and the project compiles. Most bodies are `// TODO`.
+> Status: **first full implementation, not yet tested on a device.** Live Pitch, Infinite Mode and Range Finder are written and compile (Swift 6, iOS 26). The pitch detector, smoother, generators and hit judging are covered by 19 passing unit tests. The audio still needs a real iPhone: see [Device test checklist](#device-test-checklist).
 
 ---
 
@@ -64,8 +64,8 @@ flowchart LR
 ## Key design decisions
 
 ### Pitch detection: ML with a DSP fallback
-- **`MLPitchDetector`** runs a small Core ML f0 model, either **CREPE-tiny** or **SwiftF0** (a few MB). Both are monophonic pitch trackers built for voice, and handle breathy hums better than classic DSP. CREPE outputs a 360-bin pitch salience in 20-cent bins, decoded with a weighted average around the peak.
-- **`YINPitchDetector`** is the classic YIN algorithm written with Accelerate/vDSP. It needs no model, it's the fallback, and it's the oracle the ML detector is tested against.
+- **`MLPitchDetector`** runs **CREPE-tiny** converted to Core ML (a few MB), when `PitchModel.mlpackage` is in the bundle. CREPE is a monophonic pitch tracker that handles breathy hums better than classic DSP. It outputs a 360-bin pitch salience in 20-cent bins, decoded with a weighted average around the peak. To add it, see `Tools/convert_pitch_model.py`.
+- **`YINPitchDetector`** is the classic YIN algorithm written with Accelerate/vDSP. It needs no model; it's what runs until the CREPE model is added, and it's the oracle the ML detector is tested against. Unit tests hold it within 5 cents from 82 Hz to 880 Hz.
 - Spotify's **Basic Pitch** (voice-to-MIDI) is a possible later "export my singing as MIDI" feature. It's polyphonic and too heavy for live feedback.
 
 ### Generating Infinite Mode
@@ -77,16 +77,35 @@ Both generators sit behind the `TargetGenerator` protocol:
 
 ### Latency
 - `.measurement` audio mode and a 5 ms IO buffer.
-- 1024-sample frames with a 256-sample hop at 16 kHz, so a new reading arrives every 16 ms.
-- Detection runs off the main actor; the UI only reads the smoothed value.
+- The mic is captured with an `AVAudioSinkNode` at the hardware buffer size (not a tap, which delivers ~100 ms blocks) into a ring buffer.
+- A detection loop reads the newest 46 ms window every 16 ms, off the main actor; the UI only reads the smoothed value.
+
+### Not scoring the speaker
+In Infinite Mode, the phrase is played first and the mic is muted while it plays, so the app never scores its own reference tone. The Live Pitch drone plays continuously, so it's best used with headphones.
 
 ## Roadmap
-1. `AudioEngine` + `YINPitchDetector` + `PitchSmoother` → working **Live Pitch**: readout, needle, trail
-2. `ToneSynth` + drone
-3. Range Finder + SwiftData
-4. `AlgorithmicGenerator`, `HitJudge`, `InfiniteSession` → playable **Infinite Mode**
-5. Core ML pitch model conversion + `MLPitchDetector`, A/B against YIN
-6. `FoundationModelGenerator`
+- [x] `AudioEngine` (sink node) + `YINPitchDetector` + `PitchSmoother` → **Live Pitch**: readout, cents needle, trail, lock-on haptic
+- [x] `ToneSynth` + reference drone
+- [x] **Range Finder** + SwiftData
+- [x] `AlgorithmicGenerator`, `PhraseValidator`, `HitJudge`, `InfiniteSession` → **Infinite Mode** (lives, streaks, adaptive difficulty, weak-interval practice)
+- [x] `MLPitchDetector` (loads CREPE when bundled) + conversion script
+- [x] `FoundationModelGenerator` with fallback
+- [ ] Convert and bundle CREPE-tiny, A/B it against YIN on real voices
+- [ ] Device testing and tuning (below)
+- [ ] Progress chart of median cents error over time (`SessionRecord` already stores it)
+
+### Device test checklist
+1. **Live Pitch:** hum a steady note. The note name should hold steady, and the needle should sit in the green band when you're in tune (check against a tuner app).
+2. **Latency:** slide your voice up and down. The trail should follow with no visible lag.
+3. **Range Finder:** slide from low to high and stop. The saved range should match what you sang.
+4. **Infinite:** while a phrase plays, the trail should stay empty (mic muted). Singing each note back should fill its chip. Three misses ends the game.
+5. **Apple Intelligence device:** the Infinite footer says "Melodies by Apple Intelligence", and phrases of three or more notes vary.
+
+## Tests
+
+```sh
+./Scripts/logic-tests.sh   # runs on the Mac, no simulator needed
+```
 
 ## Build
 

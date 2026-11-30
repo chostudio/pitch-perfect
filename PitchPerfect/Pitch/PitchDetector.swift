@@ -1,15 +1,24 @@
 import Foundation
 
+/// A window of mono mic samples at `sampleRate`.
+struct AudioFrame: Sendable {
+    var samples: [Float]
+    var sampleRate: Double
+}
+
 /// One pitch reading. `hz` is nil when there is no voiced pitch (silence, breath, noise).
 struct PitchEstimate: Sendable, Equatable {
     var hz: Double?
     /// 0...1, how voiced and stable the frame is.
     var confidence: Double
-    var hostTime: UInt64
+    var time: TimeInterval
+
+    /// Fractional MIDI note, for drawing and judging.
+    var midi: Double? { hz.map(Note.midi(fromHz:)) }
 }
 
 /// Turns one audio frame into a pitch estimate. Implementations: `YINPitchDetector` (classic DSP,
-/// no model) and `MLPitchDetector` (Core ML CREPE-tiny or SwiftF0).
+/// no model) and `MLPitchDetector` (Core ML CREPE-tiny, when the converted model is bundled).
 protocol PitchDetector: Sendable {
-    func detect(_ frame: AudioFrame) -> PitchEstimate
+    func detect(_ frame: AudioFrame, time: TimeInterval) -> PitchEstimate
 }

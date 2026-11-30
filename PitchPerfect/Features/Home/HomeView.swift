@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Home screen: a grid of feature cards. Live Pitch is first and largest because it is the core.
 struct HomeView: View {
+    @Environment(AppState.self) private var appState
     private let columns = [GridItem(.adaptive(minimum: 160), spacing: 16)]
 
     var body: some View {
@@ -26,6 +27,17 @@ struct HomeView: View {
                 .padding()
             }
             .navigationTitle("PitchPerfect")
+            .toolbar {
+                Menu {
+                    Picker("Note names", selection: Binding(get: { appState.showSolfege },
+                                                            set: { appState.showSolfege = $0 })) {
+                        Text("Letters (C, D, E)").tag(false)
+                        Text("Solfège (Do, Re, Mi)").tag(true)
+                    }
+                } label: {
+                    Label("Settings", systemImage: "textformat")
+                }
+            }
         }
     }
 }

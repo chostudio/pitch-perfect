@@ -19,9 +19,17 @@ enum Note {
         return (m - m.rounded()) * 100
     }
 
+    static let solfegeNames = ["Do", "Di", "Re", "Ri", "Mi", "Fa", "Fi", "Sol", "Si", "La", "Li", "Ti"]
+
+    /// Fixed-do solfege name, for example 57 -> "La".
+    static func solfege(midi: Int) -> String {
+        solfegeNames[((midi % 12) + 12) % 12]
+    }
+
     /// Name with octave, for example 57 -> "A3".
     static func name(midi: Int) -> String {
         let index = ((midi % 12) + 12) % 12
-        return "\(names[index])\(midi / 12 - 1)"
+        let octave = Int((Double(midi) / 12).rounded(.down)) - 1
+        return "\(names[index])\(octave)"
     }
 }

@@ -20,6 +20,7 @@
 		5166A9E23B8726224CF2F6D4 /* RangeFinderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678D6AF4576A3B111B1A06AA /* RangeFinderView.swift */; };
 		59FCBC92F413DD1F0A946E7A /* InfiniteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81411148068CA90F77A61CD5 /* InfiniteView.swift */; };
 		6E23CB1E259751C5D7048150 /* PitchDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBEA7A7BF7F0B532EE6D919 /* PitchDetector.swift */; };
+		71B8BA389BF3DEAA7A7B208E /* SampleRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93A132D4F21A9D1D375893DD /* SampleRing.swift */; };
 		869192B7F050238BE0F871FD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9785FED48AEC956BF3D7AB /* HomeView.swift */; };
 		8B23D05D38D5E0E58333B12B /* FeatureCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9892CA40DC9B21A18BEFD8 /* FeatureCard.swift */; };
 		8E8EDF006EAE899D3ED40094 /* NoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 691E7BE07D35AA0F39DFD5A0 /* NoteTests.swift */; };
@@ -64,6 +65,7 @@
 		818DE238793B4B6933E91302 /* PitchMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchMonitor.swift; sourceTree = "<group>"; };
 		8C4BB01D1F2D2CD1810B8BBE /* PitchPerfect.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PitchPerfect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C9309913496E051FB43671A /* YINDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YINDetectorTests.swift; sourceTree = "<group>"; };
+		93A132D4F21A9D1D375893DD /* SampleRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleRing.swift; sourceTree = "<group>"; };
 		96908BABA6EBD580C5A3C6A8 /* TargetGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetGenerator.swift; sourceTree = "<group>"; };
 		9714F2059ED4D33F4F4C42C0 /* PitchPerfectTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PitchPerfectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A341D46BAA3802D9EED3E12 /* Scale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scale.swift; sourceTree = "<group>"; };
@@ -219,6 +221,7 @@
 			children = (
 				D608D08A621DC9304C439F99 /* AudioEngine.swift */,
 				AF9232EAB0ED5F33F04CD2E5 /* AudioSessionManager.swift */,
+				93A132D4F21A9D1D375893DD /* SampleRing.swift */,
 				726795E8CF2CF44A3CB44506 /* ToneSynth.swift */,
 			);
 			path = Audio;
@@ -359,6 +362,7 @@
 				24797EEF592A5B440A7C306E /* PitchPerfectApp.swift in Sources */,
 				DB617429050099B719377631 /* PitchSmoother.swift in Sources */,
 				5166A9E23B8726224CF2F6D4 /* RangeFinderView.swift in Sources */,
+				71B8BA389BF3DEAA7A7B208E /* SampleRing.swift in Sources */,
 				B2A27A561C059B90D3EF9418 /* Scale.swift in Sources */,
 				0CCB157B9D51B96C8E74EFD1 /* TargetGenerator.swift in Sources */,
 				B6189B7C674328FC232F60DD /* ToneSynth.swift in Sources */,

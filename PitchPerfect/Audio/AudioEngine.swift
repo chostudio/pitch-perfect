@@ -1,26 +1,57 @@
-import AVFoundation
+@preconcurrency import AVFoundation
 
-/// One block of mono mic samples at `sampleRate`.
-struct AudioFrame: Sendable {
-    var samples: [Float]
-    var sampleRate: Double
-    var hostTime: UInt64
-}
-
-/// Owns the AVAudioEngine: taps the mic, resamples to 16 kHz mono, and publishes frames.
-/// Also hosts `ToneSynth` for reference tones and drones.
+/// Owns the AVAudioEngine. Mic audio is captured with an `AVAudioSinkNode`, which runs at the
+/// hardware IO buffer size (about 5 ms) instead of a tap's much larger blocks, and lands in a
+/// `SampleRing` the detection loop reads from. Also hosts the two `ToneSynth` voices.
 @MainActor
 final class AudioEngine {
     let engine = AVAudioEngine()
-    /// Frame size handed to the pitch detector (1024 samples at 16 kHz is 64 ms; hop is 256).
-    let frameSize = 1024
+    /// Reference notes (Infinite Mode cues).
+    let cue: ToneSynth
+    /// A sustained drone to sing against (Live Pitch).
+    let drone: ToneSynth
+    /// About two seconds of the newest mic audio.
+    let ring = SampleRing(capacity: 96_000)
+    private(set) var sampleRate: Double = 48_000
+    private(set) var isRunning = false
+    private var isConfigured = false
 
-    func start() throws -> AsyncStream<AudioFrame> {
-        // TODO: install a tap on inputNode, convert with AVAudioConverter, yield overlapping frames.
-        AsyncStream { $0.finish() }
+    init() {
+        cue = ToneSynth(amplitude: 0.35)
+        drone = ToneSynth(amplitude: 0.12)
+    }
+
+    func start() throws {
+        guard !isRunning else { return }
+        if !isConfigured {
+            let input = engine.inputNode
+            let format = input.outputFormat(forBus: 0)
+            sampleRate = format.sampleRate
+            let ring = ring
+            let sink = AVAudioSinkNode { _, frameCount, audioBufferList in
+                let buffers = UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: audioBufferList))
+                if let first = buffers.first, let data = first.mData {
+                    ring.write(data.assumingMemoryBound(to: Float.self), count: Int(frameCount))
+                }
+                return noErr
+            }
+            engine.attach(sink)
+            // Mono float at the hardware rate.
+            let mono = AVAudioFormat(standardFormatWithSampleRate: format.sampleRate, channels: 1)!
+            engine.connect(input, to: sink, format: mono)
+            cue.attach(to: engine)
+            drone.attach(to: engine)
+            isConfigured = true
+        }
+        engine.prepare()
+        try engine.start()
+        isRunning = true
     }
 
     func stop() {
-        // TODO: remove the tap and stop the engine.
+        drone.stop()
+        cue.stop()
+        engine.stop()
+        isRunning = false
     }
 }
