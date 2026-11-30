@@ -36,6 +36,20 @@
                ReferencedContainer = "container:PitchPerfect.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "1E26507EF5461BB30EB8280C"
+               BuildableName = "PitchPerfectUITests.xctest"
+               BlueprintName = "PitchPerfectUITests"
+               ReferencedContainer = "container:PitchPerfect.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "62FD0FDC12056C3B6ECE9CBA"
                BuildableName = "PitchPerfectTests.xctest"
                BlueprintName = "PitchPerfectTests"
+               ReferencedContainer = "container:PitchPerfect.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "1E26507EF5461BB30EB8280C"
+               BuildableName = "PitchPerfectUITests.xctest"
+               BlueprintName = "PitchPerfectUITests"
                ReferencedContainer = "container:PitchPerfect.xcodeproj">
             </BuildableReference>
          </TestableReference>

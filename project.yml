@@ -38,12 +38,25 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.chostudio.pitchperfect.tests
+  PitchPerfectUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: PitchPerfectUITests
+    dependencies:
+      - target: PitchPerfect
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.chostudio.pitchperfect.uitests
 schemes:
   PitchPerfect:
     build:
       targets:
         PitchPerfect: all
         PitchPerfectTests: [test]
+        PitchPerfectUITests: [test]
     test:
       targets:
         - PitchPerfectTests
+        - PitchPerfectUITests

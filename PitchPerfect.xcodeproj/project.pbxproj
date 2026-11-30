@@ -26,6 +26,7 @@
 		869192B7F050238BE0F871FD /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED9785FED48AEC956BF3D7AB /* HomeView.swift */; };
 		8B23D05D38D5E0E58333B12B /* FeatureCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9892CA40DC9B21A18BEFD8 /* FeatureCard.swift */; };
 		8E8EDF006EAE899D3ED40094 /* NoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 691E7BE07D35AA0F39DFD5A0 /* NoteTests.swift */; };
+		98FE1DB1DED8E5C306FB2763 /* ScreenTourTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD53771791C88B67C299707C /* ScreenTourTests.swift */; };
 		A248A6BDBD6E9F95F4FAF47F /* InfiniteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1844B64EC2CB49EC01B519F /* InfiniteSession.swift */; };
 		B2A27A561C059B90D3EF9418 /* Scale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A341D46BAA3802D9EED3E12 /* Scale.swift */; };
 		B4E7B254CA02BC05F16D1731 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 527E890728802D65882EC9FB /* AppState.swift */; };
@@ -42,6 +43,13 @@
 
 /* Begin PBXContainerItemProxy section */
 		87A98D8B55D4702597EFA2A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B44550D26863E6ECE198E8B7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B797C1BA910F6A41ACD6FB7A;
+			remoteInfo = PitchPerfect;
+		};
+		B2EEA1083E5617A1BDB65984 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = B44550D26863E6ECE198E8B7 /* Project object */;
 			proxyType = 1;
@@ -75,6 +83,8 @@
 		9E090B6C65C08629AE2E2177 /* GameLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogicTests.swift; sourceTree = "<group>"; };
 		A28B8F43BD6A575E66F2CF90 /* PitchPerfectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PitchPerfectApp.swift; sourceTree = "<group>"; };
 		A6CC412241AE145E67751093 /* PhraseValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhraseValidator.swift; sourceTree = "<group>"; };
+		AC90FA3CAE244E6DF3C77E9A /* PitchPerfectUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PitchPerfectUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD53771791C88B67C299707C /* ScreenTourTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTourTests.swift; sourceTree = "<group>"; };
 		AF9232EAB0ED5F33F04CD2E5 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
 		B1D3E69D03E1B60B937E1131 /* HitJudge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HitJudge.swift; sourceTree = "<group>"; };
 		B554269657CB9DD7F1F72C99 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
@@ -159,6 +169,14 @@
 			path = Home;
 			sourceTree = "<group>";
 		};
+		66B8133CB480A04B4E87C754 /* PitchPerfectUITests */ = {
+			isa = PBXGroup;
+			children = (
+				AD53771791C88B67C299707C /* ScreenTourTests.swift */,
+			);
+			path = PitchPerfectUITests;
+			sourceTree = "<group>";
+		};
 		717CBF6E5A3D2F9C190BB42B /* Persistence */ = {
 			isa = PBXGroup;
 			children = (
@@ -172,6 +190,7 @@
 			children = (
 				53960A3B345FBC116F13C4BC /* PitchPerfect */,
 				569B01BC8E16042083F48F38 /* PitchPerfectTests */,
+				66B8133CB480A04B4E87C754 /* PitchPerfectUITests */,
 				A8EBABCA3FBCA5F4AB9777D0 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -190,6 +209,7 @@
 			children = (
 				8C4BB01D1F2D2CD1810B8BBE /* PitchPerfect.app */,
 				9714F2059ED4D33F4F4C42C0 /* PitchPerfectTests.xctest */,
+				AC90FA3CAE244E6DF3C77E9A /* PitchPerfectUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -249,6 +269,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1E26507EF5461BB30EB8280C /* PitchPerfectUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BF1F1904D5D1F2BC5058DEC /* Build configuration list for PBXNativeTarget "PitchPerfectUITests" */;
+			buildPhases = (
+				A5D180F9EC47B57DA342AA70 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				48D00A97A39862E2A6775A6E /* PBXTargetDependency */,
+			);
+			name = PitchPerfectUITests;
+			packageProductDependencies = (
+			);
+			productName = PitchPerfectUITests;
+			productReference = AC90FA3CAE244E6DF3C77E9A /* PitchPerfectUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		62FD0FDC12056C3B6ECE9CBA /* PitchPerfectTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5C28E5BF833710510AD0B422 /* Build configuration list for PBXNativeTarget "PitchPerfectTests" */;
@@ -294,6 +332,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					1E26507EF5461BB30EB8280C = {
+						DevelopmentTeam = "";
+						TestTargetID = B797C1BA910F6A41ACD6FB7A;
+					};
 					62FD0FDC12056C3B6ECE9CBA = {
 						DevelopmentTeam = "";
 					};
@@ -318,6 +360,7 @@
 			targets = (
 				B797C1BA910F6A41ACD6FB7A /* PitchPerfect */,
 				62FD0FDC12056C3B6ECE9CBA /* PitchPerfectTests */,
+				1E26507EF5461BB30EB8280C /* PitchPerfectUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -342,6 +385,14 @@
 				3C0EF60F794314E1F5974D36 /* GameLogicTests.swift in Sources */,
 				8E8EDF006EAE899D3ED40094 /* NoteTests.swift in Sources */,
 				BA8D335EB84BFDDE408698B2 /* YINDetectorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5D180F9EC47B57DA342AA70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				98FE1DB1DED8E5C306FB2763 /* ScreenTourTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -381,6 +432,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		48D00A97A39862E2A6775A6E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B797C1BA910F6A41ACD6FB7A /* PitchPerfect */;
+			targetProxy = B2EEA1083E5617A1BDB65984 /* PBXContainerItemProxy */;
+		};
 		84F026D35B1A1B260F839E62 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = B797C1BA910F6A41ACD6FB7A /* PitchPerfect */;
@@ -594,6 +650,40 @@
 			};
 			name = Debug;
 		};
+		97E83BA5FAA58BFFAD43ECDC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.pitchperfect.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PitchPerfect;
+			};
+			name = Debug;
+		};
+		DB1EC2075545237C490A3F4D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chostudio.pitchperfect.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PitchPerfect;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -602,6 +692,15 @@
 			buildConfigurations = (
 				6B024E6A4957F0F9F8F63C50 /* Debug */,
 				4CD96BD38A73F9B933940D56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5BF1F1904D5D1F2BC5058DEC /* Build configuration list for PBXNativeTarget "PitchPerfectUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97E83BA5FAA58BFFAD43ECDC /* Debug */,
+				DB1EC2075545237C490A3F4D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -25,15 +25,22 @@ struct FoundationModelGenerator: TargetGenerator {
             numbers go below the tonic. Melodies should be singable: mostly steps, a few leaps, and a \
             clear ending. Never repeat the previous melody.
             """)
-        let previous = context.previous.map { "Previous melody (MIDI): \($0.notes.map(\.midi))." } ?? ""
         let maxDegreeLeap = max(1, context.maxLeap / 2)
+        // The model tends to write the same tonic-first, "joyful" melody every time, so each
+        // request varies the starting degree, the shape and the mood (measured: 3 of 10 phrases
+        // were identical without this).
+        let startDegree = Int.random(in: 1...5)
+        let shape = ["rising", "falling", "arch: up then down", "valley: down then up", "wave: up, down, up"].randomElement()!
+        let mood = ["calm", "bright", "sad", "playful", "mysterious", "proud", "gentle", "bold"].randomElement()!
+        let avoid = context.previous.map { " Do not reuse these notes in this order: \($0.notes.map(\.midi))." } ?? ""
         let prompt = """
-            Write a melody of exactly \(context.phraseLength) notes in a \(context.scale.name) scale. \
-            Largest jump: \(maxDegreeLeap) scale degrees. Beats: 1 is normal, 2 is held long, 0.5 is short. \
-            \(previous)
+            Write a \(mood) melody of exactly \(context.phraseLength) notes in a \(context.scale.name) scale. \
+            Start on scale degree \(startDegree). Shape: \(shape). Largest jump: \(maxDegreeLeap) scale degrees. \
+            Beats: 1 is normal, 2 is held long, 0.5 is short.\(avoid)
             """
         do {
-            let response = try await session.respond(to: prompt, generating: GeneratedPhrase.self)
+            let options = GenerationOptions(samplingMode: .random(probabilityThreshold: 0.9), temperature: 1.0)
+            let response = try await session.respond(to: prompt, generating: GeneratedPhrase.self, options: options)
             let phrase = map(response.content, context: context)
             if let valid = validator.validate(phrase, context: context) { return valid }
         } catch {
